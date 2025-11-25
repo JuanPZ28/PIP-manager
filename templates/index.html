@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="/static/images/Vault_boy_logo2.png">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pip-Boy Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Roboto+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body background="/static/images/pip_boy_wallpaper.png"></body>
+<body class="pipboy">
+  <header class="hud">
+    <h1>Pip-Boy Manager</h1> 
+    <p class="subtitle">Refugio 33</p>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <center><h2>Red de transporte de suministros</h2></center>
+      <section class="cardI">
+      </section>
+      <div class="texto">
+        <center><h2>Seleccione el refugio de destino</h2></center>
+      </div>
+      
+      <div class="busqueda-ruta">
+        <select id="refugioDestino" name="refugioDestino">
+          <option value="" disabled selected>Seleccione el refugio de destino</option>
+          <option value="13">Refugio 13</option>
+          <option value="76">Refugio 76</option>
+          <option value="31">Refugio 31</option>
+          <option value="0">Refugio 0</option>
+          <option value="15">Refugio 15</option>
+        </select>
+        <button id="btn-dijkstra-buscar">Buscar ruta</button>
+      </div>
+    </section>
+
+    <section class="card1">
+      <div class="tabla-container">
+        <center><h2>Inventario del Refugio 33</h2></center>
+        <div class="botones-tabla">
+          <button onclick="cargarTabla('asc')">Orden Ascendente</button>
+          <button onclick="cargarTabla('desc')">Orden Descendente</button>
+        </div>
+        <div id="tabla-refugio"></div>
+        <center><h2>Tabla de transporte</h2></center>
+        <div id="tabla-transporte"></div>
+      </div>
+      <button onclick="modificarDestino(document.getElementById('refugioDestino').value)" id="btn-boton-enviar">
+        Enviar
+      </button>
+    </section>
+
+    <section class="card2">
+      <div id="evento">
+        <center><h2>Registro de eventos (modo historia)</h2></center>
+        <center><h1>Día: <span id="dia-actual">0</span></h1></center>
+      </div>
+        <div class="botones_dias">
+          <button onclick="Recursos(1)">+1 </button>
+          <button onclick="Recursos(2)">+2 </button>
+          <button onclick="Recursos(5)">+5</button>
+          <button onclick="Recursos(10)">+10</button>
+        </div>  
+      <div id="log-panel">-------- RECEPTOR VAULT-TEC ---------
+        iniciando........................... 
+      </div>
+
+      <div id="agotamiento-panel">
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <small>Pip-Boy</small>
+  </footer>
+
+ <audio id="hover" src="/static/sound/hover_seleccionar.mp3" preload="auto"></audio>
+ <audio id="click" src="/static/sound/efecto_pulsar.mp3" preload="auto"></audio>
+ <audio id="vats" src="/static/sound/vats_resultado_mapa.mp3" preload="auto"></audio>
+
+ <audio id="boton_lista" src="/static/sound/Boton_aumento_disminuir.mp3" preload="auto"></audio>
+ <audio id="boton_completado" src="/static/sound/Boton_completado.mp3" preload="auto"></audio>
+
+ <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

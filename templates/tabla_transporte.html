@@ -1,0 +1,18 @@
+
+<table class="tabla-transporte">
+  <thead>
+    <tr>
+      <th>Recurso</th>
+      <th>Cantidad</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for clave, valor in datos  %}
+    <tr>
+      <td>{{ clave }}</td>
+      <td><button id="boton_menos" onclick="modificarTablas('{{ clave }}', 1, '-')" style="width:50px; height:50px; margin-right:20px;">-</button>{{ valor }}
+        <button id="boton_mas"  onclick="modificarTablas('{{ clave }}', 1, '+')" style="width:50px; height:50px; margin-left:20px;">+</button></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
